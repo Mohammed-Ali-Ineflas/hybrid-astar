@@ -1,0 +1,21 @@
+[project]
+name = "hybrid-astar"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "mohammed-ali ineflas", email = "240089654+Mohammed-Ali-Ineflas@users.noreply.github.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "pillow>=13.0.0",
+]
+
+[project.scripts]
+hybrid-astar = "hybrid_astar:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
