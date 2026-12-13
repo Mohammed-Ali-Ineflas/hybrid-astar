@@ -1,6 +1,6 @@
 import heapq
 import math
-import time
+import os
 from matplotlib.animation import FuncAnimation, PillowWriter
 import matplotlib.patches as patches
 import matplotlib.pyplot as plt
@@ -46,8 +46,8 @@ def create_map():
 
 
 def is_collision(x, y, theta, grid):
-  offsets = [-1.1, 0.0, 1.1]
-  radius = 1.05
+  offsets = [-1.2, 0.0, 1.2]
+  radius = 1.45
   for off in offsets:
     cx = x + off * math.cos(theta)
     cy = y + off * math.sin(theta)
@@ -122,17 +122,19 @@ def hybrid_astar(start, goal, grid, holo_h):
   while pq:
     _, g, x, y, theta, prev_dir, prev_steer = heapq.heappop(pq)
 
+    # [MODIF 1] Tolérance plus précise + snap final vers la cible exacte
     if (
-        math.hypot(x - gx, y - gy) < 1.5
-        and abs(normalize_angle(theta - gtheta)) < 0.45
-    ):
-      path = [(x, y, theta)]
-      curr_key = discretize(x, y, theta)
-      while curr_key in came_from:
-        prev_key, px, py, ptheta = came_from[curr_key]
-        path.append((px, py, ptheta))
-        curr_key = prev_key
-      return path[::-1]
+            abs(x - gx) < 0.8
+            and abs(y - gy) < 0.4
+            and abs(normalize_angle(theta - gtheta)) < 0.20
+        ):
+          path = [(x, y, theta)]  # Sans snap latéral artificiel !
+          curr_key = discretize(x, y, theta)
+          while curr_key in came_from:
+            prev_key, px, py, ptheta = came_from[curr_key]
+            path.append((px, py, ptheta))
+            curr_key = prev_key
+          return path[::-1]
 
     curr_key = discretize(x, y, theta)
     for d in directions:
@@ -162,7 +164,7 @@ def hybrid_astar(start, goal, grid, holo_h):
 # ==========================================
 # 4. INTERPOLATION FLUIDE POUR L'ANIMATION
 # ==========================================
-def interpolate_path(path, steps_per_segment=5):
+def interpolate_path(path, steps_per_segment=4):
   smooth_path = []
   for i in range(len(path) - 1):
     x1, y1, th1 = path[i]
@@ -189,7 +191,6 @@ def get_car_polygon(x, y, theta):
 
 
 def get_front_bar(x, y, theta):
-  # Petite barre jaune à l'avant pour indiquer le sens de la voiture
   front = np.array([
       [CAR_LEN / 2 - 0.3, -CAR_WID / 2 + 0.15],
       [CAR_LEN / 2, -CAR_WID / 2 + 0.15],
@@ -219,13 +220,16 @@ if __name__ == "__main__":
     exit()
 
   anim_path = interpolate_path(raw_path, steps_per_segment=4)
+  n_move_frames = len(anim_path)
+  # [MODIF 2] Pause de 15 frames (1 seconde) à la fin quand la voiture est garée
+  anim_path = anim_path + [anim_path[-1]] * 15
+
   px_all = [p[0] for p in anim_path]
   py_all = [p[1] for p in anim_path]
 
   fig, ax = plt.subplots(figsize=(10, 6.5))
   ax.imshow(grid.T, origin="lower", cmap="Greys", alpha=0.85)
 
-  # Position cible (parking)
   goal_poly = patches.Polygon(
       get_car_polygon(*goal),
       closed=True,
@@ -238,7 +242,6 @@ if __name__ == "__main__":
   )
   ax.add_patch(goal_poly)
 
-  # Trajectoire complète en pointillés légers
   ax.plot(
       px_all,
       py_all,
@@ -248,7 +251,6 @@ if __name__ == "__main__":
       label="Trajectoire planifiée",
   )
 
-  # Éléments animés
   (trace_line,) = ax.plot([], [], "b-", linewidth=2.5)
   car_patch = patches.Polygon(
       get_car_polygon(*anim_path[0]),
@@ -290,18 +292,20 @@ if __name__ == "__main__":
     front_patch.set_xy(get_front_bar(x, y, th))
     trace_line.set_data(px_all[: frame + 1], py_all[: frame + 1])
 
-    # Détecter si la voiture avance ou recule
-    if frame > 0:
+    if frame == 0:
+      mode = "DÉPART"
+    elif frame >= n_move_frames - 1:
+      mode = "GARÉ AVEC SUCCÈS !"
+    else:
       dx = x - anim_path[frame - 1][0]
       dy = y - anim_path[frame - 1][1]
       dot = dx * math.cos(th) + dy * math.sin(th)
       mode = "MARCHE AVANT" if dot >= 0 else "MARCHE ARRIÈRE (Créneau)"
-    else:
-      mode = "DÉPART"
 
     status_text.set_text(
-        f"Étape: {frame+1}/{len(anim_path)} | {mode}\nPosition: ({x:.1f}m,"
-        f" {y:.1f}m) | Angle: {math.degrees(th):.0f}°"
+        f"Étape: {min(frame+1, n_move_frames)}/{n_move_frames} |"
+        f" {mode}\nPosition: ({x:.1f}m, {y:.1f}m) | Angle:"
+        f" {math.degrees(th):.0f}°"
     )
     return car_patch, front_patch, trace_line, status_text
 
@@ -309,10 +313,12 @@ if __name__ == "__main__":
       fig, update, frames=len(anim_path), interval=60, blit=False, repeat=True
   )
 
-  # Sauvegarde automatique en GIF pour PowerPoint
+  # [MODIF 3] Sauvegarde propre dans le dossier results/
+  os.makedirs("results", exist_ok=True)
+  gif_path = os.path.join("results", "hybrid_astar_parking.gif")
   try:
-    print("Sauvegarde du GIF (hybrid_astar_parking.gif)...")
-    ani.save("hybrid_astar_parking.gif", writer=PillowWriter(fps=15))
+    print(f"Sauvegarde du GIF ({gif_path})...")
+    ani.save(gif_path, writer=PillowWriter(fps=15))
     print("GIF sauvegardé avec succès !")
   except Exception as e:
     print(f"GIF non sauvegardé (installez pillow avec 'uv add pillow') : {e}")
