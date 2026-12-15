@@ -1,0 +1,16 @@
+\babel@toc {french}{}\relax 
+\contentsline {section}{\numberline {1}Introduction et Problématique}{2}{section.1}%
+\contentsline {section}{\numberline {2}État de l'Art (Travaux Existants)}{2}{section.2}%
+\contentsline {section}{\numberline {3}Méthodologie : L'Algorithme Hybrid A*}{2}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Espace d'états et Modèle Cinématique (Bicyclette)}{3}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Fonction de coût, Pénalités et Heuristiques Admissibles}{3}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Champ de Voronoi et Lissage de Trajectoire}{3}{subsection.3.3}%
+\contentsline {section}{\numberline {4}Analyse de la Complexité et Propriétés Théoriques}{4}{section.4}%
+\contentsline {section}{\numberline {5}Implémentation et Résultats Expérimentaux}{4}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Protocole et Paramètres de Simulation}{4}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Expérience 1 : A* Classique vs Hybrid A* et Modèle de Collision}{4}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Expérience 2 : Étude d'Ablation sur l'Heuristique}{5}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Expérience 3 : Simulation Dynamique et Limite de Discrétisation}{5}{subsection.5.4}%
+\contentsline {subsection}{\numberline {5.5}Synthèse Quantitative des Expérimentations}{6}{subsection.5.5}%
+\contentsline {section}{\numberline {6}Conclusion et Perspectives}{6}{section.6}%
+\contentsline {paragraph}{Perspectives d'amélioration :}{6}{paragraph*.7}%
