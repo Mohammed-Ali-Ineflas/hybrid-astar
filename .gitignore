@@ -7,4 +7,22 @@ wheels/
 *.egg-info
 
 # Virtual environments
-.venv
+.venv/
+
+# LaTeX temporary files (garde rapport.tex et rapport.pdf)
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.bbl
+*.blg
+*.nav
+*.snm
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
