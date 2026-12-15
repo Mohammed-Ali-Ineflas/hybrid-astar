@@ -4,7 +4,7 @@ Implémentation complète en Python et étude expérimentale de l'algorithme **H
 
 Projet réalisé dans le cadre du **Master Science des Données et Analytique (SDA)** — **Université Cadi Ayyad** (FPS & EST-Safi), module *Introduction to Artificial Intelligence*.
 
-![Simulation Hybrid A*](results/hybrid_astar_parking.gif)
+![Simulation Hybrid A* + Reeds-Shepp](results/hybrid_astar_reeds_shepp.gif)
 
 ---
 

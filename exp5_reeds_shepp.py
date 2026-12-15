@@ -2,6 +2,7 @@ import heapq
 import math
 import os
 import time
+from matplotlib.animation import FuncAnimation, PillowWriter
 import matplotlib.patches as patches
 import matplotlib.pyplot as plt
 import numpy as np
@@ -144,18 +145,14 @@ def generate_reeds_shepp_candidates(
 
   candidates: list[tuple[float, list[str], list[float]]] = []
   for fn in (_rs_lsl, _rs_lsr, _rs_lrl):
-    # 1. Original
     for types, lengths in fn(x, y, phi):
       candidates.append((sum(abs(l) for l in lengths) * r_min, types, lengths))
-    # 2. Timeflip (inversion avant <-> arrière)
     for types, lengths in fn(-x, y, -phi):
       t2, l2 = _timeflip(types, lengths)
       candidates.append((sum(abs(l) for l in l2) * r_min, t2, l2))
-    # 3. Reflect (symétrie gauche <-> droite)
     for types, lengths in fn(x, -y, -phi):
       t2, l2 = _reflect(types, lengths)
       candidates.append((sum(abs(l) for l in l2) * r_min, t2, l2))
-    # 4. Timeflip + Reflect
     for types, lengths in fn(-x, -y, phi):
       t2, l2 = _timeflip(*_reflect(types, lengths))
       candidates.append((sum(abs(l) for l in l2) * r_min, t2, l2))
@@ -211,14 +208,12 @@ def find_collision_free_rs(
 
   for _, types, lengths in candidates[:12]:
     pts = sample_reeds_shepp(curr, types, lengths, r_min, step_size=0.25)
-    # Vérification de précision géométrique sur le point d'arrivée
     ex, ey, eth = pts[-1]
     if (
         math.hypot(ex - gx, ey - gy) > 0.05
         or abs(normalize_angle(eth - gth)) > 0.05
     ):
       continue
-    # Vérification de collision (modèle 3 cercles) sur toute la courbe
     if all(not is_collision(px, py, pth, grid) for px, py, pth in pts):
       word = "".join(
           f"{c}{'+' if l >= 0 else '-'}"
@@ -362,6 +357,21 @@ def hybrid_astar(
   return None, [], explored_count, "Échec"
 
 
+def interpolate_path(
+    path: list[tuple[float, float, float]], steps_per_segment: int = 4
+) -> list[tuple[float, float, float]]:
+  smooth_path: list[tuple[float, float, float]] = []
+  for i in range(len(path) - 1):
+    x1, y1, th1 = path[i]
+    x2, y2, th2 = path[i + 1]
+    dth = normalize_angle(th2 - th1)
+    for s in range(steps_per_segment):
+      t = s / steps_per_segment
+      smooth_path.append((x1 + t * (x2 - x1), y1 + t * (y2 - y1), th1 + t * dth))
+  smooth_path.append(path[-1])
+  return smooth_path
+
+
 def get_car_polygon(x: float, y: float, theta: float) -> np.ndarray:
   corners = np.array([
       [-CAR_LEN / 2, -CAR_WID / 2],
@@ -391,7 +401,7 @@ def get_front_bar(x: float, y: float, theta: float) -> np.ndarray:
 
 
 # ==========================================
-# 4. EXÉCUTION COMPARATIVE (SANS VS AVEC RS)
+# 4. EXÉCUTION COMPARATIVE + EXPORT GIF
 # ==========================================
 if __name__ == "__main__":
   grid = create_map()
@@ -438,10 +448,13 @@ if __name__ == "__main__":
       f"err pos = {err_pos_rs:.3f} m, err angle = {err_ang_rs:.2f}°"
   )
 
-  # Visualisation côte à côte
-  fig, axes = plt.subplots(1, 2, figsize=(15, 6))
+  os.makedirs("results", exist_ok=True)
 
-  # Gauche : Sans Reeds-Shepp
+  # ------------------------------------------
+  # A. FIGURE STATIQUE COMPARATIVE (results/figure_5.png)
+  # ------------------------------------------
+  fig_cmp, axes = plt.subplots(1, 2, figsize=(15, 6))
+
   ax = axes[0]
   ax.imshow(grid.T, origin="lower", cmap="Greys", alpha=0.85)
   ax.add_patch(
@@ -490,7 +503,6 @@ if __name__ == "__main__":
   ax.legend(loc="upper left", fontsize=9)
   ax.grid(True, alpha=0.25)
 
-  # Droite : Avec Reeds-Shepp
   ax = axes[1]
   ax.imshow(grid.T, origin="lower", cmap="Greys", alpha=0.85)
   ax.add_patch(
@@ -557,8 +569,159 @@ if __name__ == "__main__":
   ax.grid(True, alpha=0.25)
 
   plt.tight_layout()
-  os.makedirs("results", exist_ok=True)
-  out_path = os.path.join("results", "figure_5.png")
-  plt.savefig(out_path, dpi=200)
-  print(f"Figure sauvegardée dans : {out_path}")
+  out_png = os.path.join("results", "figure_5.png")
+  fig_cmp.savefig(out_png, dpi=200)
+  print(f"Figure comparative sauvegardée dans : {out_png}")
+  plt.close(fig_cmp)
+
+  # ------------------------------------------
+  # B. ANIMATION LIVE + EXPORT GIF (results/hybrid_astar_reeds_shepp.gif)
+  # ------------------------------------------
+  base_interp = interpolate_path(path_base_rs, steps_per_segment=4)
+  rs_start_idx = len(base_interp) - 1
+  # Concaténation sans dupliquer le point de jonction
+  full_move = base_interp + (path_rs_seg[1:] if len(path_rs_seg) > 1 else [])
+  n_move_frames = len(full_move)
+  # Pause de 20 frames (~1.3 s) à l'arrivée pour bien admirer le parking exact
+  anim_path = full_move + [full_move[-1]] * 20
+
+  px_all = [p[0] for p in anim_path]
+  py_all = [p[1] for p in anim_path]
+
+  fig_anim, ax_a = plt.subplots(figsize=(10, 6.5))
+  ax_a.imshow(grid.T, origin="lower", cmap="Greys", alpha=0.85)
+
+  ax_a.add_patch(
+      patches.Polygon(
+          get_car_polygon(*goal),
+          closed=True,
+          edgecolor="orange",
+          facecolor="orange",
+          alpha=0.35,
+          linestyle="--",
+          linewidth=2,
+          label="Place de parking (Cible exacte 180°)",
+      )
+  )
+
+  # Trajectoires planifiées en pointillés
+  ax_a.plot(
+      [p[0] for p in base_interp],
+      [p[1] for p in base_interp],
+      "b:",
+      alpha=0.4,
+      linewidth=1.5,
+  )
+  if path_rs_seg:
+    ax_a.plot(
+        [p[0] for p in path_rs_seg],
+        [p[1] for p in path_rs_seg],
+        color="#10B981",
+        linestyle=":",
+        alpha=0.5,
+        linewidth=1.8,
+    )
+    ax_a.scatter(
+        [path_rs_seg[0][0]],
+        [path_rs_seg[0][1]],
+        c="red",
+        s=65,
+        zorder=5,
+        edgecolor="black",
+        label=f"Connexion Reeds-Shepp ({rs_word})",
+    )
+
+  # Traces animées (bleu = Hybrid A*, vert = Reeds-Shepp)
+  (trace_base,) = ax_a.plot([], [], "b-", linewidth=2.6, label="Hybrid A*")
+  (trace_rs,) = ax_a.plot(
+      [], [], color="#10B981", linewidth=3.0, label="Analytic Expansion (RS)"
+  )
+
+  car_patch = patches.Polygon(
+      get_car_polygon(*anim_path[0]),
+      closed=True,
+      edgecolor="navy",
+      facecolor="royalblue",
+      alpha=0.9,
+      label="Véhicule autonome",
+  )
+  front_patch = patches.Polygon(
+      get_front_bar(*anim_path[0]),
+      closed=True,
+      facecolor="yellow",
+      edgecolor="orange",
+  )
+  ax_a.add_patch(car_patch)
+  ax_a.add_patch(front_patch)
+
+  status_text = ax_a.text(
+      1.3,
+      17.0,
+      "",
+      fontsize=10.5,
+      fontweight="bold",
+      bbox=dict(facecolor="white", alpha=0.9, edgecolor="gray"),
+  )
+
+  ax_a.set_title(
+      f"Hybrid A* + Reeds-Shepp ({nodes_rs} nœuds | {t_rs:.0f} ms) — Convergence Exacte"
+  )
+  ax_a.set_xlabel("X (mètres)")
+  ax_a.set_ylabel("Y (mètres)")
+  ax_a.legend(loc="upper right", fontsize=9)
+  ax_a.grid(True, alpha=0.25)
+
+  def update(frame: int):
+    x, y, th = anim_path[frame]
+    car_patch.set_xy(get_car_polygon(x, y, th))
+    front_patch.set_xy(get_front_bar(x, y, th))
+
+    # Tracer le segment Hybrid A* en bleu et le segment Reeds-Shepp en vert
+    base_end = min(frame, rs_start_idx) + 1
+    trace_base.set_data(px_all[:base_end], py_all[:base_end])
+    if frame >= rs_start_idx:
+      rs_end = min(frame, n_move_frames - 1) + 1
+      trace_rs.set_data(px_all[rs_start_idx:rs_end], py_all[rs_start_idx:rs_end])
+    else:
+      trace_rs.set_data([], [])
+
+    if frame == 0:
+      phase = "DÉPART"
+    elif frame >= n_move_frames - 1:
+      phase = "GARÉ EXACTEMENT (0.00° d'erreur !)"
+    else:
+      dx = x - anim_path[frame - 1][0]
+      dy = y - anim_path[frame - 1][1]
+      dot = dx * math.cos(th) + dy * math.sin(th)
+      gear = "AVANT" if dot >= 0 else "MARCHE ARRIÈRE"
+      algo = "Hybrid A*" if frame <= rs_start_idx else f"Reeds-Shepp ({rs_word})"
+      phase = f"{algo} | {gear}"
+
+    angle_deg = math.degrees(th)
+    if abs(angle_deg + 180.0) < 0.05:
+      angle_deg = 180.0
+
+    status_text.set_text(
+        f"Étape: {min(frame + 1, n_move_frames)}/{n_move_frames} | {phase}\n"
+        f"Position: ({x:.2f}m, {y:.2f}m) | Angle: {angle_deg:.1f}°"
+    )
+    return car_patch, front_patch, trace_base, trace_rs, status_text
+
+  ani = FuncAnimation(
+      fig_anim,
+      update,
+      frames=len(anim_path),
+      interval=55,
+      blit=False,
+      repeat=True,
+  )
+
+  gif_path = os.path.join("results", "hybrid_astar_reeds_shepp.gif")
+  try:
+    print(f"Sauvegarde du GIF ({gif_path})...")
+    ani.save(gif_path, writer=PillowWriter(fps=15))
+    print("GIF Reeds-Shepp sauvegardé avec succès !")
+  except Exception as e:
+    print(f"GIF non sauvegardé (installez pillow avec 'uv add pillow') : {e}")
+
   plt.show()

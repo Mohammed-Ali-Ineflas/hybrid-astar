@@ -46,7 +46,7 @@
     citecolor=accent,
     urlcolor=accent,
     pdftitle={Planification de Trajectoires par Hybrid A*},
-    pdfauthor={Mohammed-Ali Ineflas}
+    pdfauthor={Mohammed-Ali Ineflas & Raïhana Bensatra}
 }
 
 % ==========================================
@@ -71,7 +71,7 @@
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{textmuted}\textbf{MASTER SDA} \;\color{accent}|\; \color{textmuted}Planification de Trajectoires — Hybrid A*}
 \fancyhead[R]{\sffamily\footnotesize\color{textmuted}2026--2027}
-\fancyfoot[L]{\sffamily\footnotesize\color{textmuted}Dolgov et al. (AAAI 2008)}
+\fancyfoot[L]{\sffamily\footnotesize\color{textmuted}Université Cadi Ayyad (FPS \& EST-Safi) — Dolgov et al. (AAAI 2008)}
 \fancyfoot[R]{\sffamily\footnotesize\bfseries\color{primary}Page \thepage}
 \renewcommand{\headrulewidth}{0.5pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{slateborder}\leaders\hrule height \headrulewidth\hfill}}
@@ -86,17 +86,6 @@
     top=8pt, bottom=8pt, left=10pt, right=10pt,
     title={\sffamily\bfseries\color{#1} #2},
     colbacktitle=slatebg, attach title to upper={\par\vspace{3pt}}
-}
-
-\newtcolorbox{kpicard}[2]{
-    enhanced,
-    colback=slatebg, colframe=slateborder,
-    boxrule=0.6pt, toprule=2.5pt, colframe=accent,
-    arc=3pt, halign=center,
-    top=8pt, bottom=8pt, left=4pt, right=4pt,
-    fontupper=\sffamily
-    {\LARGE\bfseries\color{primary} #1}\\[4pt]
-    {\footnotesize\color{textmuted} #2}
 }
 
 % ==========================================
@@ -130,7 +119,7 @@
         {\sffamily\footnotesize\bfseries\color{accent} Faculté Polydisciplinaire de Safi (FPS) \;\color{slateborder}|\; \color{accent}École Supérieure de Technologie de Safi (EST-Safi)}\\[4pt]
         {\sffamily\footnotesize\color{textmuted} Master : Science des Données et Analytique (SDA) \quad • \quad Module : \textbf{Introduction to Artificial Intelligence}}
 
-        \vspace{2.2cm}
+        \vspace{2.1cm}
 
         {\sffamily\bfseries\color{accent}\small RAPPORT DE PROJET DE RECHERCHE}\\[0.4cm]
         {\sffamily\fontsize{25}{31}\selectfont\bfseries\color{primary}
@@ -142,13 +131,13 @@
         \end{tikzpicture}\\[0.6cm]
 
         {\sffamily\large\color{textmuted}
-            Étude Théorique, Analyse de Complexité et Validation Expérimentale en Python
+            Étude Théorique, Analyse de Complexité et Implémentation Complète en Python
         }\\[0.3cm]
         {\small\itshape\color{textmuted}
             Basé sur les travaux de D. Dolgov, S. Thrun, M. Montemerlo \& J. Diebel (AAAI 2008)
         }
 
-        \vspace{2.8cm}
+        \vspace{2.6cm}
 
         \begin{tcolorbox}[enhanced, colback=slatebg, colframe=slateborder, boxrule=0.6pt, arc=3pt, left=12pt, right=12pt, top=10pt, bottom=10pt]
             \begin{tabularx}{\linewidth}{@{}XX@{}}
@@ -161,10 +150,11 @@
             \end{tabularx}
         \end{tcolorbox}
 
-        \vspace{2.0cm}
-        {\sffamily\footnotesize\color{textmuted} Année Universitaire \textbf{2026--2027} \quad • \quad Implémentation Python (\texttt{uv}, \texttt{numpy}, \texttt{matplotlib})}
+        \vspace{1.8cm}
+        {\sffamily\footnotesize\color{textmuted} Année Universitaire \textbf{2026--2027} \quad • \quad Code source : \href{https://github.com/Mohammed-Ali-Ineflas/hybrid-astar}{\texttt{github.com/Mohammed-Ali-Ineflas/hybrid-astar}}}
     \end{minipage}
 \end{titlepage}
+
 % ------------------------------------------
 % RÉSUMÉ, KPI & TABLE DES MATIÈRES
 % ------------------------------------------
@@ -176,7 +166,7 @@
 ]
 La planification de trajectoires en environnement non structuré (parkings, zones encombrées d'obstacles) constitue un défi majeur pour la conduite autonome. Les algorithmes classiques de recherche sur grille, comme A*, génèrent des chemins géométriquement optimaux mais cinématiquement irréalisables par un véhicule réel soumis à des contraintes non-holonomes (rayon de braquage minimal, marche arrière).
 
-Ce rapport présente une étude théorique et expérimentale de l'algorithme \textbf{Hybrid A*} introduit par Dolgov et al.~\cite{dolgov2008} pour le véhicule autonome \textit{Junior} de Stanford. Nous détaillons sa formulation mathématique (espace d'états continu-discret, heuristiques admissibles combinées, champ de potentiel de Voronoi et lissage par gradient conjugué), analysons sa complexité algorithmique et validons ses performances via trois expérimentations implémentées en Python.
+Ce rapport présente une étude théorique et une implémentation complète en Python de l'algorithme \textbf{Hybrid A*} introduit par Dolgov et al.~\cite{dolgov2008} pour le véhicule autonome \textit{Junior} de Stanford. Nous couvrons l'intégralité du pipeline du papier original : recherche dans l'espace continu-discret $(x, y, \theta)$ avec modèle bicyclette et détection de collision à 3 cercles, heuristique \textit{Holonomic-with-obstacles} (Dijkstra 2D), \textbf{Analytic Expansions} par courbes de Reeds-Shepp, \textbf{champ de potentiel de Voronoi} et \textbf{lissage par Gradient Conjugué}. Nos cinq expérimentations valident chaque brique de manière quantitative.
 \end{tcolorbox}
 
 \vspace{0.3cm}
@@ -184,21 +174,21 @@ Ce rapport présente une étude théorique et expérimentale de l'algorithme \te
 % 3 Cartes KPI (Chiffres Clés)
 \noindent
 \begin{minipage}[t]{0.31\textwidth}
-    \begin{tcolorbox}[enhanced, colback=slatebg, colframe=slateborder, toprule=2.5pt, colframe=accent, boxrule=0.5pt, arc=3pt, halign=center, top=8pt, bottom=8pt]
-        {\sffamily\LARGE\bfseries\color{primary} $-42{,}8\,\%$}\\[3pt]
-        {\sffamily\footnotesize\color{textmuted} Nœuds explorés avec le modèle \textbf{3 cercles}}
+    \begin{tcolorbox}[enhanced, colback=slatebg, colframe=accent, toprule=2.5pt, boxrule=0.5pt, arc=3pt, halign=center, top=8pt, bottom=8pt]
+        {\sffamily\LARGE\bfseries\color{primary} $-98{,}3\,\%$}\\[3pt]
+        {\sffamily\footnotesize\color{textmuted} Nœuds explorés grâce à \textbf{Reeds-Shepp} (12\,ms)}
     \end{tcolorbox}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.31\textwidth}
-    \begin{tcolorbox}[enhanced, colback=slatebg, colframe=slateborder, toprule=2.5pt, colframe=accent, boxrule=0.5pt, arc=3pt, halign=center, top=8pt, bottom=8pt]
-        {\sffamily\LARGE\bfseries\color{primary} $-18{,}2\,\%$}\\[3pt]
-        {\sffamily\footnotesize\color{textmuted} Temps de calcul grâce à \textbf{Dijkstra 2D}}
+    \begin{tcolorbox}[enhanced, colback=slatebg, colframe=accent, toprule=2.5pt, boxrule=0.5pt, arc=3pt, halign=center, top=8pt, bottom=8pt]
+        {\sffamily\LARGE\bfseries\color{primary} $-40{,}1\,\%$}\\[3pt]
+        {\sffamily\footnotesize\color{textmuted} Courbure moyenne après \textbf{Gradient Conjugué}}
     \end{tcolorbox}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.31\textwidth}
-    \begin{tcolorbox}[enhanced, colback=slatebg, colframe=slateborder, toprule=2.5pt, colframe=success, boxrule=0.5pt, arc=3pt, halign=center, top=8pt, bottom=8pt]
-        {\sffamily\LARGE\bfseries\color{success} 0 Collision}\\[3pt]
-        {\sffamily\footnotesize\color{textmuted} Stationnement autonome \textbf{100\,\% drivable}}
+    \begin{tcolorbox}[enhanced, colback=slatebg, colframe=success, toprule=2.5pt, boxrule=0.5pt, arc=3pt, halign=center, top=8pt, bottom=8pt]
+        {\sffamily\LARGE\bfseries\color{success} $0{,}00^\circ$ / 0 Coll.}\\[3pt]
+        {\sffamily\footnotesize\color{textmuted} Convergence exacte \textbf{100\,\% drivable}}
     \end{tcolorbox}
 \end{minipage}
 
@@ -216,10 +206,10 @@ Dans le domaine de la robotique mobile et des véhicules autonomes, la planifica
 Contrairement à un robot holonome capable de se déplacer instantanément dans n'importe quelle direction, une voiture est un système \textbf{non-holonome} : elle ne peut pas se déplacer latéralement (\textit{en crabe}) et possède un rayon de braquage minimal imposé par sa géométrie mécanique. Par conséquent, un algorithme de recherche sur grille 2D classique comme A* produit des trajectoires composées de segments brisés (angles de $45^\circ$ ou $90^\circ$) impossibles à suivre par un contrôleur de véhicule.
 
 \begin{calloutbox}{Problématique centrale}
-Comment conserver l'efficacité et le caractère déterministe de la recherche heuristique A* tout en garantissant des trajectoires continues, sans collision et physiquement exécutables (\textit{drivable}) en temps réel ?
+Comment conserver l'efficacité et le caractère déterministe de la recherche heuristique A* tout en garantissant des trajectoires continues, lisses, sans collision et physiquement exécutables (\textit{drivable}) en temps réel ?
 \end{calloutbox}
 
-L'algorithme \textbf{Hybrid A*}~\cite{dolgov2008} répond à cette problématique en associant à chaque cellule d'une grille discrète 3D $(x, y, \theta)$ les coordonnées \textbf{continues} réelles du véhicule issues de son modèle cinématique.
+L'algorithme \textbf{Hybrid A*}~\cite{dolgov2008} répond à cette problématique en associant à chaque cellule d'une grille discrète 3D $(x, y, \theta)$ les coordonnées \textbf{continues} réelles du véhicule, couplées à des expansions analytiques de Reeds-Shepp et à un post-traitement par Gradient Conjugué.
 
 % ------------------------------------------
 % SECTION 2 : ÉTAT DE L'ART
@@ -268,15 +258,10 @@ L'état du véhicule est représenté dans un espace 3D continu $s = (x, y, \the
     y' = y + d \cdot \Delta s \cdot \sin(\theta), \qquad
     \theta' = \theta + \frac{d \cdot \Delta s}{L} \tan(\delta)
 \end{equation}
-où $L$ représente l'empattement (\textit{wheelbase}) du véhicule.
+où $L$ représente l'empattement (\textit{wheelbase}) du véhicule et $R_{\min} = L / \tan(\delta_{\max})$ son rayon de braquage minimal.
 
-\subsection{Fonction de coût, Pénalités et Heuristiques Admissibles}
-Chaque nœud est évalué par $f(s) = g(s) + h(s)$. Le coût cumulé $g(s)$ intègre trois pénalités garantissant des manœuvres naturelles :
-\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
-    \item \textbf{Marche arrière ($c_{\text{rev}}$) :} favorise la conduite en marche avant lorsque cela est possible.
-    \item \textbf{Changement de sens ($c_{\text{switch}}$) :} limite les inversions répétées avant/arrière.
-    \item \textbf{Variation de braquage ($c_{\text{steer}}$) :} pénalise les coups de volant brusques.
-\end{itemize}
+\subsection{Fonction de coût, Heuristiques Admissibles et Analytic Expansions}
+Chaque nœud est évalué par $f(s) = g(s) + h(s)$. Le coût cumulé $g(s)$ intègre trois pénalités : marche arrière ($c_{\text{rev}}$), changement de sens ($c_{\text{switch}}$) et variation de braquage ($c_{\text{steer}}$).
 
 Pour guider efficacement la recherche, Dolgov et al.~\cite{dolgov2008} utilisent le maximum de deux heuristiques admissibles complémentaires :
 \begin{equation}
@@ -287,37 +272,35 @@ Pour guider efficacement la recherche, Dolgov et al.~\cite{dolgov2008} utilisent
     \item \textbf{$h_{\text{holo-obs}}$ (\textit{Holonomic-with-obstacles}) :} plus courte distance 2D avec obstacles calculée à rebours par \textbf{Dijkstra 2D} ; évite les impasses et obstacles en U.
 \end{enumerate}
 
+Pour garantir une convergence exacte sur la pose cible $(x_g, y_g, \theta_g)$ malgré la discrétisation, l'algorithme tente périodiquement une \textbf{Analytic Expansion} : il calcule la plus courte courbe de \textbf{Reeds-Shepp} (combinaisons d'arcs gauche/droite $L, R$ et de segments droits $S$, en marche avant et arrière) reliant le nœud courant à la cible. Si cette courbe est exempte de collision, la recherche se termine immédiatement.
+
 \begin{tcolorbox}[
     enhanced, colback=slatebg, colframe=primary, boxrule=0.6pt, arc=3pt,
-    title={\sffamily\bfseries\small Algorithme 1 : Schéma général de Hybrid A*},
+    title={\sffamily\bfseries\small Algorithme 1 : Pipeline complet de Hybrid A*},
     colbacktitle=primary, fontupper=\small
 ]
 \begin{enumerate}[leftmargin=1.5em, itemsep=1pt]
-    \item Pré-calculer la grille heuristique $h_{\text{holo-obs}}$ via Dijkstra 2D depuis $s_{\text{goal}}$.
+    \item Pré-calculer $h_{\text{holo-obs}}$ (Dijkstra 2D) et le champ de potentiel de Voronoi $\rho_V(x,y)$.
     \item Initialiser la file de priorité $\mathcal{O} \leftarrow \{s_{\text{start}}\}$ avec $g(s_{\text{start}}) = 0$ et $f = h(s_{\text{start}})$.
     \item \textbf{Tant que} $\mathcal{O} \neq \emptyset$ \textbf{faire} :
     \begin{itemize}[leftmargin=1.2em, itemsep=1pt]
         \item Extraire le nœud $s = (x, y, \theta)$ de coût $f(s)$ minimal.
-        \item \textbf{Si} $s$ atteint la zone cible (ou connexion \textit{Analytic Expansion} libre) \textbf{alors} reconstruire et retourner la trajectoire.
-        \item \textbf{Pour chaque} commande $(d, \delta) \in \{-1, +1\} \times \{-\delta_{\max}, 0, +\delta_{\max}\}$ :
-        \begin{itemize}[leftmargin=1.2em, itemsep=1pt]
-            \item Simuler $s' = (x', y', \theta')$ via le modèle bicyclette ; rejeter si collision (modèle 3 cercles).
-            \item Discrétiser $k' = \text{discretize}(s')$ et calculer $g' = g(s) + \text{coût}(d, \delta)$.
-            \item \textbf{Si} $g' < \text{best\_g}[k']$ \textbf{alors} mettre à jour $\text{best\_g}[k']$, parent et insérer dans $\mathcal{O}$.
-        \end{itemize}
+        \item \textbf{Analytic Expansion :} tenter une courbe de Reeds-Shepp libre de collision vers $s_{\text{goal}}$ ; si succès, concaténer et passer à l'étape 4.
+        \item \textbf{Pour chaque} commande $(d, \delta) \in \{-1, +1\} \times \{-\delta_{\max}, 0, +\delta_{\max}\}$ : simuler $s'$ (modèle bicyclette), vérifier la collision (3 cercles), mettre à jour $\text{best\_g}[k']$ et insérer dans $\mathcal{O}$.
     \end{itemize}
+    \item \textbf{Post-traitement :} lisser la trajectoire obtenue par \textbf{Gradient Conjugué (CG)} sur la fonction objectif $J$.
 \end{enumerate}
 \end{tcolorbox}
 
-\subsection{Champ de Voronoi et Lissage de Trajectoire}
-Dans l'article original, la trajectoire issue d'Hybrid A* est lissée par \textbf{Descente de Gradient Conjugué (CG)} afin de minimiser une fonction objectif $J$ :
+\subsection{Champ de Voronoi et Lissage par Gradient Conjugué}
+Afin d'éliminer les variations brusques de braquage tout en éloignant le véhicule des obstacles, la trajectoire brute est optimisée par \textbf{Gradient Conjugué (CG)} en minimisant la fonction objectif :
 \begin{equation}
     J = w_{\rho} \sum \rho_V(x_i, y_i)
       + w_o \sum \sigma_o(|x_i - o_i| - d_{\max})
       + w_{\kappa} \sum \sigma_{\kappa}\left(\frac{\Delta\phi_i}{|\Delta x_i|} - \kappa_{\max}\right)
       + w_s \sum (\Delta x_{i+1} - \Delta x_i)^2
 \end{equation}
-Le champ de potentiel de Voronoi $\rho_V(x,y) \in [0, 1]$ (pour $d_{\mathcal{O}} \le d_{\mathcal{O}}^{\max}$) centre le véhicule dans les espaces libres tout en restant nul sur le Diagramme de Voronoi Généralisé ($d_{\mathcal{V}} = 0$), autorisant le passage dans des zones étroites :
+Le champ de potentiel de Voronoi $\rho_V(x,y) \in [0, 1]$ (pour $d_{\mathcal{O}} \le d_{\mathcal{O}}^{\max}$) centre le véhicule dans les couloirs libres tout en s'annulant sur le Diagramme de Voronoi Généralisé ($d_{\mathcal{V}} = 0$), autorisant le passage dans des zones étroites :
 \begin{equation}
     \rho_V(x,y) = \left(\frac{\alpha}{\alpha + d_{\mathcal{O}}}\right)
                   \left(\frac{d_{\mathcal{V}}}{d_{\mathcal{O}} + d_{\mathcal{V}}}\right)
@@ -332,8 +315,8 @@ Le champ de potentiel de Voronoi $\rho_V(x,y) \in [0, 1]$ (pour $d_{\mathcal{O}}
 Soit $V = N_x \times N_y \times N_\theta$ le nombre total de cellules de la grille 3D discrétisée, et $b = |\text{directions}| \times |\text{angles de braquage}|$ le facteur de branchement.
 
 \begin{itemize}[leftmargin=1.5em, itemsep=3pt]
-    \item \textbf{Pré-calcul de l'heuristique (Dijkstra 2D) :} $\mathcal{O}\big(N_x N_y \log(N_x N_y)\big)$, exécuté une seule fois par cible ($< 5\text{ ms}$).
-    \item \textbf{Complexité temporelle (Hybrid A*) :} $\mathcal{O}\big(b \cdot V \log V\big)$ avec une file de priorité binaire (\texttt{heapq}). En pratique, l'heuristique élague fortement l'espace : nos expériences n'explorent que $16\%$ à $21\%$ des $14\,400$ états possibles.
+    \item \textbf{Pré-calculs (Dijkstra 2D \& Voronoi EDT) :} $\mathcal{O}\big(N_x N_y \log(N_x N_y)\big)$ et $\mathcal{O}(N_x N_y)$, exécutés une seule fois par carte/cible ($< 5\text{ ms}$).
+    \item \textbf{Complexité temporelle (Hybrid A*) :} $\mathcal{O}\big(b \cdot V \log V\big)$ avec une file de priorité binaire (\texttt{heapq}). En pratique, l'heuristique et les \textit{Analytic Expansions} réduisent drastiquement l'exploration (jusqu'à seulement $42$ nœuds sur $14\,400$ possibles dans l'Expérience 5, soit $0{,}3\,\%$ de l'espace d'états).
     \item \textbf{Complexité spatiale :} $\mathcal{O}\big(N_x \cdot N_y \cdot N_\theta\big)$ pour stocker les coûts, les parents et la file de priorité.
 \end{itemize}
 
@@ -341,7 +324,7 @@ Soit $V = N_x \times N_y \times N_\theta$ le nombre total de cellules de la gril
 \begin{enumerate}[leftmargin=1.4em, itemsep=2pt]
     \item \textbf{Malédiction de la dimensionnalité :} doubler la résolution sur $(x, y, \theta)$ multiplie $V$ par $2^3 = 8$.
     \item \textbf{Sous-optimalité vs Faisabilité :} la fusion d'états continus dans une cellule discrète peut écarter l'optimum global, mais \textbf{toute trajectoire trouvée est garantie cinématiquement réalisable}.
-    \item \textbf{Complétude :} la discrétisation limite la complétude exacte sans \textit{Analytic Expansions}.
+    \item \textbf{Complétude exacte :} restaurée en pratique grâce aux \textit{Analytic Expansions} de Reeds-Shepp qui s'affranchissent du pas de discrétisation angulaire à l'approche de la cible.
 \end{enumerate}
 \end{calloutbox}
 
@@ -351,24 +334,24 @@ Soit $V = N_x \times N_y \times N_\theta$ le nombre total de cellules de la gril
 \section{Implémentation et Résultats Expérimentaux}
 
 \subsection{Protocole et Paramètres de Simulation}
-L'algorithme a été implémenté en \textbf{Python} (\texttt{uv}, \texttt{numpy}, \texttt{matplotlib}, \texttt{pillow}) sur un scénario de stationnement autonome avec un obstacle concave en U et une place de parking encadrée par deux murs (Tableau~\ref{tab:params}).
+L'ensemble du pipeline a été implémenté en \textbf{Python} (\texttt{uv}, \texttt{numpy}, \texttt{scipy}, \texttt{matplotlib}, \texttt{pillow}) sur un scénario de stationnement autonome avec un obstacle concave en U et une place de parking encadrée par deux murs (Tableau~\ref{tab:params}).
 
 \begin{table}[H]
 \centering
 \sffamily\small
 \renewcommand{\arraystretch}{1.3}
 \rowcolors{2}{slatebg}{white}
-\begin{tabularx}{0.92\textwidth}{@{}lX@{}}
+\begin{tabularx}{0.94\textwidth}{@{}lX@{}}
 \rowcolor{primary}
 \textcolor{white}{\textbf{Paramètre}} & \textcolor{white}{\textbf{Valeur retenue}} \\
 Dimensions de la carte & $30\text{ m} \times 20\text{ m}$ \\
 Résolution grille / angle & $\Delta x = \Delta y = 1{,}0\text{ m}$, $\Delta\theta = 15^\circ$ ($V = 14\,400$ états) \\
-Géométrie du véhicule & Longueur $3{,}6\text{ m}$, Largeur $1{,}8\text{ m}$, Empattement $L = 2{,}5\text{ m}$ \\
-Commandes discrètes & $d \in \{-1, +1\}$, $\delta \in \{-0{,}6, 0, +0{,}6\}\text{ rad}$ ($b = 6$) \\
+Géométrie du véhicule & Longueur $3{,}6\text{ m}$, Largeur $1{,}8\text{ m}$, Empattement $L = 2{,}5\text{ m}$, $R_{\min} = 3{,}65\text{ m}$ \\
+Commandes discrètes & $d \in \{-1, +1\}$, $\delta \in \{-0{,}6, 0, +0{,}6\}\text{ rad}$ ($b = 6$, $\kappa_{\max} = 0{,}274\text{ rad/m}$) \\
 Pénalités de manœuvre & $c_{\text{rev}} = 2{,}0$, $c_{\text{switch}} = 5{,}0$, $c_{\text{steer}} = 0{,}2$ \\
 \bottomrule
 \end{tabularx}
-\caption{Paramètres de simulation utilisés pour les trois expérimentations.}
+\caption{Paramètres de simulation communs aux cinq expérimentations.}
 \label{tab:params}
 \end{table}
 
@@ -382,8 +365,8 @@ Le véhicule part de $(4{,}0,\; 4{,}0,\; 0^\circ)$ pour se garer en marche arri�
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.88\textwidth]{../results/Figure_1.png}
-    \caption{Comparaison entre A* Classique (104 nœuds, zig-zag) et Hybrid A* avec modèle 3 cercles (2 288 nœuds, 0 collision).}
+    \includegraphics[width=0.86\textwidth]{../results/Figure_1.png}
+    \caption{Expérience 1 : A* Classique (104 nœuds, zig-zag) vs Hybrid A* avec modèle 3 cercles (2 288 nœuds, 0 collision).}
     \label{fig:exp1}
 \end{figure}
 
@@ -397,27 +380,53 @@ En plaçant le véhicule face à l'obstacle en U à $(4{,}0,\; 10{,}0,\; 0^\circ
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.96\textwidth]{../results/Figure_2.png}
-    \caption{Impact de l'heuristique sur l'arbre de recherche : Euclidienne seule (gauche) vs Holonomic-with-obstacles (droite).}
+    \caption{Expérience 2 : impact de l'heuristique sur l'arbre de recherche — Euclidienne seule (gauche) vs Holonomic-with-obstacles (droite).}
     \label{fig:exp2}
 \end{figure}
 
 \subsection{Expérience 3 : Simulation Dynamique et Limite de Discrétisation}
-L'animation dynamique (\texttt{results/hybrid\_astar\_parking.gif}) avec un rayon de sécurité de $1{,}45\text{ m}$ montre une manœuvre complète sans collision, aboutissant à $(24{,}9\text{ m},\; 7{,}3\text{ m})$ avec un angle de $169^\circ$ pour une cible à $180^\circ$ (Figure~\ref{fig:exp3}).
-
-\begin{calloutbox}{Validation expérimentale d'une limite théorique}
-En resserrant la tolérance angulaire d'arrivée à $0{,}08\text{ rad}$ ($\approx 4{,}5^\circ$), l'algorithme échoue car cette fenêtre est inférieure au pas de discrétisation angulaire ($\Delta\theta = 15^\circ$). Ce résultat démontre concrètement la nécessité des \textbf{Analytic Expansions (Reeds-Shepp)} introduites dans le papier original.
-\end{calloutbox}
+L'animation dynamique (\texttt{results/hybrid\_astar\_parking.gif}) avec un rayon de sécurité de $1{,}45\text{ m}$ montre une manœuvre complète sans collision, aboutissant à $(24{,}9\text{ m},\; 7{,}3\text{ m})$ avec un angle de $169^\circ$ pour une cible à $180^\circ$ (Figure~\ref{fig:exp3}). En resserrant la tolérance angulaire à $0{,}08\text{ rad}$ ($\approx 4{,}5^\circ < \Delta\theta = 15^\circ$), Hybrid A* seul échoue, démontrant concrètement la nécessité des \textit{Analytic Expansions}.
 
 \begin{figure}[H]
     \centering
     \IfFileExists{../results/Figure_3.png}{%
-        \includegraphics[width=0.86\textwidth]{../results/Figure_3.png}%
+        \includegraphics[width=0.84\textwidth]{../results/Figure_3.png}%
     }{%
-        \fbox{\parbox{0.82\textwidth}{\centering\vspace{0.9cm}\sffamily\small\color{textmuted}%
-        Sauvegardez une capture de la fin de l'animation sous \texttt{results/Figure\_3.png} pour l'afficher ici automatiquement.\vspace{0.9cm}}}%
+        \fbox{\parbox{0.80\textwidth}{\centering\vspace{0.7cm}\sffamily\small\color{textmuted}%
+        Animation disponible dans \texttt{results/hybrid\_astar\_parking.gif} (ajoutez une capture \texttt{results/Figure\_3.png} si souhaité).\vspace{0.7cm}}}%
     }
-    \caption{État final de la simulation dynamique : véhicule stationné sans collision à $(24{,}9\text{ m}, 7{,}3\text{ m})$, angle $169^\circ$.}
+    \caption{Expérience 3 : état final de la simulation dynamique sans Reeds-Shepp ($(24{,}9\text{ m}, 7{,}3\text{ m})$, angle $169^\circ$, 0 collision).}
     \label{fig:exp3}
+\end{figure}
+
+\subsection{Expérience 4 : Champ de Voronoi et Lissage par Gradient Conjugué}
+Nous implémentons l'Équation~(4) du champ de potentiel de Voronoi $\rho_V(x,y)$ via transformée de distance euclidienne (\texttt{scipy.ndimage.distance\_transform\_edt}) et extraction des crêtes GVD, puis optimisons la trajectoire brute par \textbf{Gradient Conjugué} (\texttt{scipy.optimize.minimize(..., method="CG")}) en maintenant fixe le point de rebroussement (Figure~\ref{fig:exp4}) :
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item \textbf{Convergence CG :} atteinte en \textbf{177 itérations}.
+    \item \textbf{Fluidité (courbure moyenne) :} réduite de $0{,}176$ à $0{,}105\text{ rad/m}$ (\textbf{-40,1\,\%}).
+    \item \textbf{Courbure maximale :} réduite de $0{,}358$ à $0{,}294\text{ rad/m}$ (proche de $\kappa_{\max} = 0{,}274\text{ rad/m}$).
+    \item \textbf{Sécurité (distance min aux obstacles) :} augmentée de $1{,}51\text{ m}$ à \textbf{1,67 m} (\textbf{+10,6\,\%}) grâce au centrage induit par $\rho_V$.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../results/figure4.png}
+    \caption{Expérience 4 : champ de potentiel de Voronoi $\rho_V(x,y)$ avec crêtes GVD (gauche) et lissage par Gradient Conjugué avant/après optimisation (droite).}
+    \label{fig:exp4}
+\end{figure}
+
+\subsection{Expérience 5 : Analytic Expansions par Courbes de Reeds-Shepp}
+Enfin, nous intégrons les courbes analytiques de \textbf{Reeds-Shepp} (familles $CSC$ et $CCC$ en marche avant et arrière, vérifiées en collision par le modèle à 3 cercles) dans la boucle Hybrid A* (Figure~\ref{fig:exp5}) :
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item \textbf{Sans Reeds-Shepp :} \textbf{2 505 nœuds} explorés en \textbf{233 ms}, erreur finale de $0{,}18\text{ m}$ et $10{,}7^\circ$.
+    \item \textbf{Avec Reeds-Shepp (mot \texttt{L+R-L-}) :} seulement \textbf{42 nœuds} (\textbf{-98,3\,\%}) en \textbf{12 ms} (\textbf{$\times 19$ plus rapide}), avec une convergence exacte à $(25{,}00\text{ m},\; 7{,}50\text{ m},\; 180{,}0^\circ)$ — soit \textbf{0,000 m} et \textbf{0,00$^\circ$} d'erreur.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../results/figure_5.png}
+    \caption{Expérience 5 : Hybrid A* seul (gauche : 2 505 nœuds, erreur $10{,}7^\circ$) vs Hybrid A* avec Analytic Expansion Reeds-Shepp \texttt{L+R-L-} (droite : 42 nœuds, 12 ms, erreur $0{,}00^\circ$).}
+    \label{fig:exp5}
 \end{figure}
 
 \subsection{Synthèse Quantitative des Expérimentations}
@@ -429,19 +438,21 @@ En resserrant la tolérance angulaire d'arrivée à $0{,}08\text{ rad}$ ($\appro
 \begin{tabularx}{\textwidth}{@{}Xcccc@{}}
 \rowcolor{primary}
 \textcolor{white}{\textbf{Configuration testée}} &
-\textcolor{white}{\textbf{Nœuds explorés}} &
+\textcolor{white}{\textbf{Nœuds}} &
 \textcolor{white}{\textbf{Temps (ms)}} &
-\textcolor{white}{\textbf{Collisions}} &
+\textcolor{white}{\textbf{Erreur pos / angle}} &
 \textcolor{white}{\textbf{Drivable}} \\
-A* Classique (2D) & 104 & $< 5$ & Oui & Non \\
-Hybrid A* (modèle 1 cercle) & 4 000 & --- & Légère & Oui \\
-Hybrid A* (modèle 3 cercles — Exp. 1) & 2 288 (\textbf{-42,8\,\%}) & --- & \textcolor{success}{\textbf{0}} & \textbf{Oui} \\
-Hybrid A* — Euclidienne seule (Exp. 2) & 3 438 & 362 & 0 & Oui \\
+A* Classique (2D — Exp. 1) & 104 & $< 5$ & --- & Non \\
+Hybrid A* — 1 cercle (Exp. 1) & 4 000 & --- & Collision légère & Oui \\
+Hybrid A* — 3 cercles (Exp. 1) & 2 288 (-42,8\,\%) & --- & 0 collision & Oui \\
+Hybrid A* — Euclidienne seule (Exp. 2) & 3 438 & 362 & 0 collision & Oui \\
+Hybrid A* — \textit{Holo-obs} (Exp. 2) & 3 043 (-11,5\,\%) & 296 (-18,2\,\%) & 0 collision & Oui \\
+Lissage Voronoi + CG (Exp. 4) & --- & 177 itér. CG & Courbure \textbf{-40,1\,\%} & \textbf{Oui} \\
 \rowcolor{accentsoft}
-\textbf{Hybrid A* — \textit{Holo-obs} (Exp. 2)} & \textbf{3 043 (-11,5\,\%)} & \textbf{296 (-18,2\,\%)} & \textcolor{success}{\textbf{0}} & \textbf{Oui} \\
+\textbf{Hybrid A* + Reeds-Shepp (Exp. 5)} & \textbf{42 (-98,3\,\%)} & \textbf{12 (-94,8\,\%)} & \textcolor{success}{\textbf{0,000 m / 0,00$^\circ$}} & \textbf{Oui} \\
 \bottomrule
 \end{tabularx}
-\caption{Récapitulatif comparatif des performances mesurées.}
+\caption{Récapitulatif comparatif des performances mesurées sur les cinq expérimentations.}
 \label{tab:summary}
 \end{table}
 
@@ -450,13 +461,13 @@ Hybrid A* — Euclidienne seule (Exp. 2) & 3 438 & 362 & 0 & Oui \\
 % ------------------------------------------
 \section{Conclusion et Perspectives}
 
-L'étude et l'implémentation d'\textbf{Hybrid A*} ont démontré sa capacité à concilier recherche heuristique déterministe et contraintes cinématiques d'un véhicule autonome. Nos expérimentations ont mis en évidence le rôle critique du modèle de collision à 3 cercles, l'efficacité de l'heuristique \textit{Holonomic-with-obstacles}, ainsi que les limites inhérentes à la discrétisation angulaire.
+L'étude théorique et l'implémentation intégrale d'\textbf{Hybrid A*} en Python ont confirmé la pertinence de l'architecture proposée par Dolgov et al.~\cite{dolgov2008}. Chaque composante du pipeline joue un rôle mesurable et complémentaire : le modèle à 3 cercles élimine les collisions tout en réduisant l'exploration de $42{,}8\,\%$, l'heuristique \textit{Holonomic-with-obstacles} accélère la recherche de $18{,}2\,\%$, les \textit{Analytic Expansions} de Reeds-Shepp divisent le temps de calcul par $19$ en assurant une précision exacte ($0{,}00^\circ$), et le lissage par Gradient Conjugué guidé par le champ de Voronoi réduit la courbure moyenne de $40{,}1\,\%$ tout en accroissant la marge de sécurité.
 
-\paragraph{Perspectives d'amélioration :}
+\paragraph{Perspectives d'ouverture :}
 \begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
-    \item Intégrer les \textbf{Analytic Expansions} (Reeds-Shepp) pour converger exactement à $180^\circ$ sur la pose cible.
-    \item Implémenter le \textbf{champ de Voronoi} et le \textbf{lissage par Gradient Conjugué} pour optimiser le confort de conduite.
-    \item Étendre le planificateur aux environnements dynamiques comportant des obstacles mobiles.
+    \item \textbf{Environnements dynamiques :} étendre l'espace d'états à $(x, y, \theta, t)$ pour anticiper des obstacles mobiles (piétons, autres véhicules).
+    \item \textbf{Continuité de courbure ($G^2$) :} remplacer les arcs circulaires par des clothoïdes afin d'éliminer les discontinuités de vitesse angulaire du volant.
+    \item \textbf{Déploiement temps réel embarqué :} porter le cœur de recherche en C++ / ROS~2 pour une exécution embarquée à haute fréquence ($> 20\text{ Hz}$).
 \end{enumerate}
 
 % ------------------------------------------

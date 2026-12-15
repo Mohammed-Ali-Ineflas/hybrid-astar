@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.12.4)  13 DEC 2026 18:42
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.12.4)  15 DEC 2026 19:56
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -732,14 +732,19 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 28
 \Hy@SectionHShift=\skip75
 )
 Package hyperref Info: Option `colorlinks' set `true' on input line 50.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `alignment tab' on input line 50.
+
 Package french3.ldf Info: Setting StandardItemizeEnv=true for
 (french3.ldf)             compatibility with enumitem package,
-(french3.ldf)             reported on input line 105.
+(french3.ldf)             reported on input line 94.
 Package french3.ldf Info: Setting StandardEnumerateEnv=true for
 (french3.ldf)             compatibility with enumitem package,
-(french3.ldf)             reported on input line 105.
-LaTeX Font Info:    Trying to load font information for T1+ppl on input line 105.
- (C:\latex\tex/latex/psnfss\t1ppl.fd
+(french3.ldf)             reported on input line 94.
+LaTeX Font Info:    Trying to load font information for T1+ppl on input line 94.
+(C:\latex\tex/latex/psnfss\t1ppl.fd
 File: t1ppl.fd 2001/06/04 font definitions for T1/ppl.
 ) (C:\latex\tex/latex/l3kernel\l3backend-pdftex.def
 File: l3backend-pdftex.def 2026-09-09 L3 backend support: PDF output (pdfTeX)
@@ -750,25 +755,25 @@ Package babel Info: 'french' activates 'french' shorthands.
 )
 \openout1 = `rapport.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 105.
-LaTeX Font Info:    ... okay on input line 105.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 105.
-LaTeX Font Info:    ... okay on input line 105.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 105.
-LaTeX Font Info:    ... okay on input line 105.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 105.
-LaTeX Font Info:    ... okay on input line 105.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 105.
-LaTeX Font Info:    ... okay on input line 105.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 105.
-LaTeX Font Info:    ... okay on input line 105.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 105.
-LaTeX Font Info:    ... okay on input line 105.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 105.
-LaTeX Font Info:    ... okay on input line 105.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 105.
-LaTeX Font Info:    ... okay on input line 105.
-LaTeX Info: Redefining \degres on input line 105.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 94.
+LaTeX Font Info:    ... okay on input line 94.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 94.
+LaTeX Font Info:    ... okay on input line 94.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 94.
+LaTeX Font Info:    ... okay on input line 94.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 94.
+LaTeX Font Info:    ... okay on input line 94.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 94.
+LaTeX Font Info:    ... okay on input line 94.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 94.
+LaTeX Font Info:    ... okay on input line 94.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 94.
+LaTeX Font Info:    ... okay on input line 94.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 94.
+LaTeX Font Info:    ... okay on input line 94.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 94.
+LaTeX Font Info:    ... okay on input line 94.
+LaTeX Info: Redefining \degres on input line 94.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -804,13 +809,13 @@ LaTeX Info: Redefining \degres on input line 105.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-LaTeX Info: Redefining \microtypecontext on input line 105.
-Package microtype Info: Applying patch `item' on input line 105.
-Package microtype Info: Applying patch `toc' on input line 105.
-Package microtype Info: Applying patch `eqnum' on input line 105.
-Package microtype Info: Applying patch `footnote' on input line 105.
-Package microtype Info: Applying patch `verbatim' on input line 105.
-LaTeX Info: Redefining \microtypesetup on input line 105.
+LaTeX Info: Redefining \microtypecontext on input line 94.
+Package microtype Info: Applying patch `item' on input line 94.
+Package microtype Info: Applying patch `toc' on input line 94.
+Package microtype Info: Applying patch `eqnum' on input line 94.
+Package microtype Info: Applying patch `footnote' on input line 94.
+Package microtype Info: Applying patch `verbatim' on input line 94.
+LaTeX Info: Redefining \microtypesetup on input line 94.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -847,91 +852,96 @@ Package caption Info: hyperref package is loaded.
 Package caption Info: listings package is loaded.
 Package caption Info: End \AtBeginDocument code.
 \c@lstlisting=\count378
-Package hyperref Info: Link coloring ON on input line 105.
+Package hyperref Info: Link coloring ON on input line 94.
  (rapport.out) (rapport.out)
 \@outlinefile=\write4
 \openout4 = `rapport.out'.
 
 Package babel Info: Main language set to 'french'.
-LaTeX Font Info:    Trying to load font information for T1+phv on input line 122.
+LaTeX Font Info:    Trying to load font information for T1+phv on input line 111.
  (C:\latex\tex/latex/psnfss\t1phv.fd
 File: t1phv.fd 2020/03/25 scalable font definitions for T1/phv.
 )
 LaTeX Font Info:    Font shape `T1/phv/m/n' will be
-(Font)              scaled to size 10.07397pt on input line 122.
+(Font)              scaled to size 10.07397pt on input line 111.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `phv' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `T1/phv/b/n' will be
-(Font)              scaled to size 10.07397pt on input line 122.
+(Font)              scaled to size 10.07397pt on input line 111.
 LaTeX Font Info:    Font shape `T1/phv/b/n' will be
-(Font)              scaled to size 9.19998pt on input line 122.
-LaTeX Font Info:    Trying to load font information for TS1+phv on input line 122.
+(Font)              scaled to size 9.19998pt on input line 111.
+LaTeX Font Info:    Trying to load font information for TS1+phv on input line 111.
  (C:\latex\tex/latex/psnfss\ts1phv.fd
 File: ts1phv.fd 2020/03/25 scalable font definitions for TS1/phv.
 )
 LaTeX Font Info:    Font shape `TS1/phv/b/n' will be
-(Font)              scaled to size 9.19998pt on input line 122.
+(Font)              scaled to size 9.19998pt on input line 111.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `phv' (encoding: TS1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `T1/phv/m/n' will be
-(Font)              scaled to size 8.27998pt on input line 130.
+(Font)              scaled to size 8.27998pt on input line 119.
 LaTeX Font Info:    Font shape `T1/phv/b/n' will be
-(Font)              scaled to size 8.27998pt on input line 130.
+(Font)              scaled to size 8.27998pt on input line 119.
 LaTeX Font Info:    Font shape `TS1/phv/m/n' will be
-(Font)              scaled to size 8.27998pt on input line 131.
+(Font)              scaled to size 8.27998pt on input line 120.
 LaTeX Font Info:    Font shape `T1/phv/m/n' will be
-(Font)              scaled to size 22.99995pt on input line 136.
+(Font)              scaled to size 22.99995pt on input line 125.
 LaTeX Font Info:    Font shape `T1/phv/b/n' will be
-(Font)              scaled to size 22.99995pt on input line 136.
+(Font)              scaled to size 22.99995pt on input line 125.
 
-Underfull \hbox (badness 1082) in paragraph at lines 135--139
+Underfull \hbox (badness 1082) in paragraph at lines 124--128
 \T1/phv/b/n/25 (+20) Vé-hi-cules Au-to-nomes par l'Al-go-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 135--139
+Underfull \hbox (badness 10000) in paragraph at lines 124--128
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 142--143
+Underfull \hbox (badness 10000) in paragraph at lines 131--132
 
  []
 
 LaTeX Font Info:    Font shape `T1/phv/m/n' will be
-(Font)              scaled to size 11.03998pt on input line 144.
+(Font)              scaled to size 11.03998pt on input line 133.
 (C:\latex\tex/latex/psnfss\ot1ppl.fd) (C:\latex\tex/latex/psnfss\omlzplm.fd) (C:\latex\tex/latex/psnfss\omszplm.fd) (C:\latex\tex/latex/psnfss\omxzplm.fd) (C:\latex\tex/latex/psnfss\ot1zplm.fd) (C:\latex\tex/latex/microtype\mt-msa.cfg) (C:\latex\tex/latex/microtype\mt-msb.cfg)
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `cmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- [1
+
+Overfull \hbox (6.66385pt too wide) in paragraph at lines 154--155
+[]\T1/phv/m/n/9 (-20) Année Uni-ver-si-taire \T1/phv/b/n/9 (-20) 2026--2027  \TS1/phv/m/n/9 (-20) ˆ  \T1/phv/m/n/9 (-20) Code source : [][]\T1/cmtt/m/n/9 github.com/Mohammed-Ali-Ineflas/hybrid-astar[][][] 
+ []
+
+[1
 
 {C:/Users/aliin/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/latex/fonts/enc/dvips/base/8r.enc}]
 LaTeX Font Info:    Font shape `T1/phv/m/n' will be
-(Font)              scaled to size 15.89755pt on input line 188.
+(Font)              scaled to size 15.89755pt on input line 178.
 LaTeX Font Info:    Font shape `T1/phv/b/n' will be
-(Font)              scaled to size 15.89755pt on input line 188.
+(Font)              scaled to size 15.89755pt on input line 178.
 LaTeX Font Info:    Font shape `U/msa/m/n' will be
-(Font)              scaled to size 18.00587pt on input line 188.
+(Font)              scaled to size 18.00587pt on input line 178.
 LaTeX Font Info:    Font shape `U/msa/m/n' will be
-(Font)              scaled to size 12.50409pt on input line 188.
+(Font)              scaled to size 12.50409pt on input line 178.
 LaTeX Font Info:    Font shape `U/msa/m/n' will be
-(Font)              scaled to size 10.42007pt on input line 188.
+(Font)              scaled to size 10.42007pt on input line 178.
 LaTeX Font Info:    Font shape `U/msb/m/n' will be
-(Font)              scaled to size 18.00587pt on input line 188.
+(Font)              scaled to size 18.00587pt on input line 178.
 LaTeX Font Info:    Font shape `U/msb/m/n' will be
-(Font)              scaled to size 12.50409pt on input line 188.
+(Font)              scaled to size 12.50409pt on input line 178.
 LaTeX Font Info:    Font shape `U/msb/m/n' will be
-(Font)              scaled to size 10.42007pt on input line 188.
+(Font)              scaled to size 10.42007pt on input line 178.
 LaTeX Font Info:    Font shape `T1/phv/m/n' will be
-(Font)              scaled to size 13.24796pt on input line 206.
+(Font)              scaled to size 13.24796pt on input line 196.
 LaTeX Font Info:    Font shape `T1/phv/b/n' will be
-(Font)              scaled to size 13.24796pt on input line 206.
+(Font)              scaled to size 13.24796pt on input line 196.
  (rapport.toc)
 \tf@toc=\write5
 \openout5 = `rapport.toc'.
@@ -948,14 +958,14 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.207 \newpage
+l.197 \newpage
                [1]
 LaTeX Font Info:    Font shape `T1/phv/m/n' will be
-(Font)              scaled to size 9.19998pt on input line 233.
+(Font)              scaled to size 9.19998pt on input line 223.
 LaTeX Font Info:    Font shape `T1/phv/b/sc' will be
-(Font)              scaled to size 9.19998pt on input line 251.
+(Font)              scaled to size 9.19998pt on input line 241.
 LaTeX Font Info:    Font shape `T1/phv/b/n' will be
-(Font)              scaled to size 11.03998pt on input line 262.
+(Font)              scaled to size 11.03998pt on input line 252.
 
 
 Package fancyhdr Warning: \headheight is too small (15.0pt): 
@@ -973,12 +983,6 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-6.29997pt}.
 
 [3]
-<../results/Figure_1.png, id=172, 794.97pt x 505.89pt>
-File: ../results/Figure_1.png Graphic file (type png)
-<use ../results/Figure_1.png>
-Package pdftex.def Info: ../results/Figure_1.png  used on input line 385.
-(pdftex.def)             Requested size: 415.64034pt x 264.5078pt.
-
 
 Package fancyhdr Warning: \headheight is too small (15.0pt): 
 (fancyhdr)                Make it at least 21.29997pt, for example:
@@ -987,10 +991,15 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-6.29997pt}.
 
 [4]
-<../results/Figure_2.png, id=185, 990.8217pt x 394.5942pt>
+<../results/Figure_1.png, id=193, 794.97pt x 505.89pt>
+File: ../results/Figure_1.png Graphic file (type png)
+<use ../results/Figure_1.png>
+Package pdftex.def Info: ../results/Figure_1.png  used on input line 368.
+(pdftex.def)             Requested size: 406.192pt x 258.4945pt.
+<../results/Figure_2.png, id=196, 990.8217pt x 394.5942pt>
 File: ../results/Figure_2.png Graphic file (type png)
 <use ../results/Figure_2.png>
-Package pdftex.def Info: ../results/Figure_2.png  used on input line 399.
+Package pdftex.def Info: ../results/Figure_2.png  used on input line 382.
 (pdftex.def)             Requested size: 453.42647pt x 180.57625pt.
 
 
@@ -1001,11 +1010,16 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-6.29997pt}.
 
 [5 <../results/Figure_1.png> <../results/Figure_2.png>]
-<../results/Figure_3.png, id=195, 542.025pt x 357.13425pt>
+<../results/Figure_3.png, id=206, 542.025pt x 357.13425pt>
 File: ../results/Figure_3.png Graphic file (type png)
 <use ../results/Figure_3.png>
-Package pdftex.def Info: ../results/Figure_3.png  used on input line 418.
-(pdftex.def)             Requested size: 406.192pt x 267.64294pt.
+Package pdftex.def Info: ../results/Figure_3.png  used on input line 397.
+(pdftex.def)             Requested size: 396.74365pt x 261.41971pt.
+<../results/figure4.png, id=208, 1084.05pt x 433.62pt>
+File: ../results/figure4.png Graphic file (type png)
+<use ../results/figure4.png>
+Package pdftex.def Info: ../results/figure4.png  used on input line 413.
+(pdftex.def)             Requested size: 462.8676pt x 185.1495pt.
 
 
 Package fancyhdr Warning: \headheight is too small (15.0pt): 
@@ -1015,6 +1029,14 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-6.29997pt}.
 
 [6 <../results/Figure_3.png>]
+LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <10.95> not available
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 422.
+<../results/figure_5.png, id=218, 1084.05pt x 433.62pt>
+File: ../results/figure_5.png Graphic file (type png)
+<use ../results/figure_5.png>
+Package pdftex.def Info: ../results/figure_5.png  used on input line 427.
+(pdftex.def)             Requested size: 462.8676pt x 185.1495pt.
+
 
 Package fancyhdr Warning: \headheight is too small (15.0pt): 
 (fancyhdr)                Make it at least 21.29997pt, for example:
@@ -1022,26 +1044,34 @@ Package fancyhdr Warning: \headheight is too small (15.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-6.29997pt}.
 
-[7] (rapport.aux)
+[7 <../results/figure4.png> <../results/figure_5.png>]
+
+Package fancyhdr Warning: \headheight is too small (15.0pt): 
+(fancyhdr)                Make it at least 21.29997pt, for example:
+(fancyhdr)                \setlength{\headheight}{21.29997pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-6.29997pt}.
+
+[8] (rapport.aux)
  ***********
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-09-09>
  ***********
 Package rerunfilecheck Info: File `rapport.out' has not changed.
-(rerunfilecheck)             Checksum: 56F848437D188BC4D227DF156761362E;4091.
+(rerunfilecheck)             Checksum: 0CD1CCFA1A02C8A54D7CEC9BB42FFC88;4983.
  ) 
 Here is how much of TeX's memory you used:
- 35459 strings out of 467310
- 690617 string characters out of 5420202
- 1168155 words of memory out of 5000000
- 63784 multiletter control sequences out of 15000+600000
- 753797 words of font info for 454 fonts, out of 8000000 for 9000
+ 35535 strings out of 467310
+ 691585 string characters out of 5420202
+ 1167529 words of memory out of 5000000
+ 63797 multiletter control sequences out of 15000+600000
+ 755991 words of font info for 498 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  92i,15n,96p,1028b,969s stack positions out of 10000i,1000n,20000p,200000b,200000s
- <C:\Users\aliin\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1095.pk> <C:\Users\aliin\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt0900.pk><C:/latex/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/latex/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/latex/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/latex/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/latex/fonts/type1/public/mathpazo/fplmr.pfb><C:/latex/fonts/type1/public/mathpazo/fplmri.pfb><C:/latex/fonts/type1/urw/helvetic/uhvb8a.pfb><C:/latex/fonts/type1/urw/helvetic/uhvbo8a.pfb><C:/latex/fonts/type1/urw/helvetic/uhvr8a.pfb><C:/latex/fonts/type1/urw/helvetic/uhvro8a.pfb><C:/latex/fonts/type1/urw/palatino/uplb8a.pfb><C:/latex/fonts/type1/urw/palatino/uplbi8a.pfb><C:/latex/fonts/type1/urw/palatino/uplr8a.pfb><C:/latex/fonts/type1/urw/palatino/uplri8a.pfb>
-Output written on rapport.pdf (8 pages, 453140 bytes).
+ <C:\Users\aliin\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecit1000.pk> <C:\Users\aliin\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1095.pk> <C:\Users\aliin\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt0900.pk><C:/latex/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/latex/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/latex/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/latex/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/latex/fonts/type1/public/mathpazo/fplmr.pfb><C:/latex/fonts/type1/public/mathpazo/fplmri.pfb><C:/latex/fonts/type1/urw/helvetic/uhvb8a.pfb><C:/latex/fonts/type1/urw/helvetic/uhvr8a.pfb><C:/latex/fonts/type1/urw/helvetic/uhvro8a.pfb><C:/latex/fonts/type1/urw/palatino/uplb8a.pfb><C:/latex/fonts/type1/urw/palatino/uplbi8a.pfb><C:/latex/fonts/type1/urw/palatino/uplr8a.pfb><C:/latex/fonts/type1/urw/palatino/uplri8a.pfb>
+Output written on rapport.pdf (9 pages, 776026 bytes).
 PDF statistics:
- 329 PDF objects out of 1000 (max. 8388607)
- 49 named destinations out of 1000 (max. 500000)
- 156444 words of extra memory for PDF output out of 184870 (max. 10000000)
+ 383 PDF objects out of 1000 (max. 8388607)
+ 55 named destinations out of 1000 (max. 500000)
+ 152886 words of extra memory for PDF output out of 154059 (max. 10000000)
 
